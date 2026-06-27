@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam - Nutrition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 700px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; }
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90" alt="icon"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Medical Exam</h3>
+        <p>30 MCQs | Nutrition</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "Nutrition (Foundation Year)";
+
+    const mcqQuestions = [
+        { 
+            question: "Which of the following is considered a macronutrient?", 
+            options: ["Vitamin C", "Iron", "Protein", "Calcium"], 
+            correct: 2, 
+            explanation: "البروتينات (Proteins) والدهون والكربوهيدرات هما الـ Macronutrients اللي الجسم بيحتاجهم بكميات كبيرة في الدايت. [Page: 3]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which of the following carbohydrates is classified as a Disaccharide?", 
+            options: ["Glucose", "Sucrose", "Starch", "Cellulose"], 
+            correct: 1, 
+            explanation: "السكروز (Sucrose) والمالتوز واللاكتوز بيصنفوا كـ Disaccharides (سكريات ثنائية). [Page: 5]",
+            difficulty: "medium"
+        },
+        { 
+            question: "How is excess glucose stored in the human body (animals)?", 
+            options: ["As Starch", "As Cellulose", "As Glycogen", "As Maltose"], 
+            correct: 2, 
+            explanation: "الجلوكوز الزايد بيتخزن في الحيوانات (والإنسان) على هيئة Glycogen، وفي النبات على هيئة Starch. [Page: 6]",
+            difficulty: "easy"
+        },
+        { 
+            question: "What is the energy yield of one gram of Carbohydrates?", 
+            options: ["4 kcal", "7 kcal", "9 kcal", "0 kcal"], 
+            correct: 0, 
+            explanation: "الكربوهيدرات والبروتينات بتدي 4 kcal لكل جرام، بينما الدهون بتدي طاقة أعلى. [Page: 6]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following lipids is classified as a 'Derived lipid'?", 
+            options: ["Triglycerides", "Phospholipids", "Cholesterol", "Vegetable oils"], 
+            correct: 2, 
+            explanation: "الكوليسترول (Cholesterol) بيصنف تبع الـ Derived lipids (الدهون المشتقة). [Page: 7]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which class of lipids regulates cell membrane permeability?", 
+            options: ["Simple lipids", "Phospholipids", "Cholesterol", "Triglycerides"], 
+            correct: 1, 
+            explanation: "الـ Phospholipids هي المكون الأساسي لغشاء الخلية وبتتحكم في الـ membrane permeability. [Page: 8]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Fat-soluble vitamins require lipids for their absorption. Which of the following is a fat-soluble vitamin?", 
+            options: ["Vitamin C", "Vitamin B complex", "Vitamin K", "Folate"], 
+            correct: 2, 
+            explanation: "الفيتامينات الدائبة في الدهون (Fat soluble) متجمعة في (A, D, E, K). الباقي Water-soluble. [Page: 17, 18]",
+            difficulty: "easy"
+        },
+        { 
+            question: "What is the building unit of proteins?", 
+            options: ["Glucose", "Amino acids", "Triglycerides", "Nucleic acids"], 
+            correct: 1, 
+            explanation: "البروتينات بتتكون من وحدات بناء أصغر اسمها الأحماض الأمينية (Amino acids). [Page: 9]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which of the following is a key function of proteins in the human body?", 
+            options: ["Regulating body temperature", "Synthesis of antibodies and hemoglobin", "Acting as the primary storage of energy", "Absorption of calcium"], 
+            correct: 1, 
+            explanation: "البروتينات بتدخل في تكوين الأجسام المضادة (Antibodies) والهيموجلوبين والإنزيمات وعوامل التجلط. [Page: 10]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following minerals is classified as a 'Trace mineral' (needed in milligrams)?", 
+            options: ["Calcium", "Sodium", "Potassium", "Iron"], 
+            correct: 3, 
+            explanation: "الحديد (Iron) والزنك واليود من الـ Trace minerals اللي الجسم بيحتاجها بكميات صغيرة (مليجرامات). [Page: 12]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A patient presents with fragile and weak bones. They are diagnosed with Osteomalacia. This condition is caused by a deficiency of:", 
+            options: ["Iron", "Iodine", "Calcium", "Vitamin C"], 
+            correct: 2, 
+            explanation: "نقص الكالسيوم (Calcium) في البالغين بيعمل هشاشة ولين عظام (Osteomalacia)، وفي الأطفال بيعمل كساح (Rickets). [Page: 13]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Besides providing rigidity to bones, Calcium plays a vital role in:", 
+            options: ["Hemoglobin formation", "Blood coagulation and muscle contraction", "Synthesis of thyroid hormones", "Regulation of body temperature"], 
+            correct: 1, 
+            explanation: "الكالسيوم مهم جداً لتجلط الدم (Blood coagulation) وانقباض العضلات (muscle contraction) وتوصيل الأعصاب. [Page: 13]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A child complains of weakness, confusion, and pain in bones and joints. Which mineral deficiency is the most likely cause?", 
+            options: ["Phosphorus", "Iodine", "Iron", "Sodium"], 
+            correct: 0, 
+            explanation: "نقص الفسفور (Phosphorus) بيعمل أعراض زي الضعف (Weakness) والارتباك (Confusion) وألم في العظام والمفاصل. [Page: 14]",
+            difficulty: "hard"
+        },
+        { 
+            question: "A pregnant woman has low hemoglobin levels and complains of shortness of breath and tiredness. Which mineral is she lacking?", 
+            options: ["Zinc", "Calcium", "Iron", "Selenium"], 
+            correct: 2, 
+            explanation: "الحديد (Iron) أساسي لتكوين الـ Hemoglobin، ونقصه بيعمل أنيميا (تعب وضيق تنفس). [Page: 15]",
+            difficulty: "hard"
+        },
+        { 
+            question: "An enlargement of the thyroid gland (Goiter) is a direct result of the body's attempt to compensate for a deficiency in:", 
+            options: ["Iron", "Calcium", "Iodine", "Phosphorus"], 
+            correct: 2, 
+            explanation: "اليود (Iodine) بيدخل في تصنيع هرمونات الغدة الدرقية، ونقصه بيعمل تضخم فيها (Goiter). [Page: 16]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Which of the following vitamins acts as a co-enzyme and is Water-Soluble?", 
+            options: ["Vitamin A", "Vitamin D", "Vitamin C", "Vitamin K"], 
+            correct: 2, 
+            explanation: "فيتامين سي (Vitamin C) ومجموعة فيتامين ب (B-complex) هما الـ Water-soluble vitamins. [Page: 17, 18]",
+            difficulty: "easy"
+        },
+        { 
+            question: "A sailor develops bleeding gums, delayed wound healing, and recurrent infections (Scurvy). He needs to consume:", 
+            options: ["Carrots", "Citrus fruits and tomatoes", "Milk and cheese", "Meat and fish"], 
+            correct: 1, 
+            explanation: "مرض الاسقربوط (Scurvy) وتأخر التئام الجروح بيحصل بسبب نقص فيتامين C الموجود بوفرة في الموالح (Citrus fruits) والطماطم. [Page: 20]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Night blindness is a characteristic symptom of a deficiency in:", 
+            options: ["Vitamin A", "Vitamin B12", "Vitamin K", "Vitamin D"], 
+            correct: 0, 
+            explanation: "فيتامين أ (Vitamin A) مهم جداً لصحة العين (Vision) ونقصه بيعمل عمى ليلي (Night blindness). [Page: 21]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which vitamin is synthesized in the skin when exposed to sunlight?", 
+            options: ["Vitamin C", "Vitamin D", "Vitamin E", "Vitamin K"], 
+            correct: 1, 
+            explanation: "فيتامين د (Vitamin D) بيتصنع في الجلد عند التعرض لأشعة الشمس، وهو مهم لامتصاص الكالسيوم. [Page: 22]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A patient notices easy bruising and bleeding after minor cuts. This could be related to a deficiency in:", 
+            options: ["Vitamin A", "Vitamin C", "Vitamin K", "Vitamin E"], 
+            correct: 2, 
+            explanation: "فيتامين ك (Vitamin K) مسؤول عن تكوين مواد تجلط الدم (Clotting)، ونقصه بيعمل كدمات (Bruising) ونزيف بسهولة. [Page: 23]",
+            difficulty: "hard"
+        },
+        { 
+            question: "What percentage of the human body is made up of water?", 
+            options: ["20-30%", "40-50%", "60-70%", "80-90%"], 
+            correct: 2, 
+            explanation: "الماء بيمثل حوالي 60-70% من جسم الإنسان وهو حيوي جداً للبقاء. [Page: 25]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which of the following is TRUE regarding water as a nutrient?", 
+            options: ["It provides 4 calories per gram", "It provides 9 calories per gram", "It does not provide energy (0 calories)", "It is a source of fat-soluble vitamins"], 
+            correct: 2, 
+            explanation: "الماء لا يمد الجسم بأي طاقة أو سعرات حرارية (0 calories)، لكنه ضروري للحياة. [Page: 25]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following is considered a major function of water in the body?", 
+            options: ["Synthesizing antibodies", "Lubricating joints and organs", "Storing excess energy", "Forming bone rigidity"], 
+            correct: 1, 
+            explanation: "من أهم وظائف الماء تنظيم حرارة الجسم، المساعدة في الهضم، وتزييت المفاصل (Lubricates joints). [Page: 26]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A child suffering from stunted growth due to not getting enough calories or essential nutrients is an example of:", 
+            options: ["Overnutrition", "Undernutrition", "Obesity", "Hypervitaminosis"], 
+            correct: 1, 
+            explanation: "نقص التغذية (Undernutrition) بيؤدي لتقزم وضعف النمو (Stunted growth) في الأطفال. [Page: 27]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Consuming too many calories leading to obesity is medically classified under:", 
+            options: ["Undernutrition", "Overnutrition", "Scurvy", "Rickets"], 
+            correct: 1, 
+            explanation: "زيادة استهلاك السعرات بيعمل سمنة (Obesity) وده نوع من سوء التغذية اسمه (Overnutrition). [Page: 27]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following is a Polysaccharide found commonly in bread, potatoes, and cereals?", 
+            options: ["Starch", "Lactose", "Sucrose", "Fructose"], 
+            correct: 0, 
+            explanation: "النشا (Starch) هو سكر معقد (Polysaccharide) موجود في العيش والبطاطس والحبوب. [Page: 5]",
+            difficulty: "easy"
+        },
+        { 
+            question: "What is the main structural function of Calcium in the human body?", 
+            options: ["Forms the cell membrane bilayer", "Provides rigidity and strength to bones and teeth", "Synthesizes hemoglobin in RBCs", "Maintains hair and mucus membranes"], 
+            correct: 1, 
+            explanation: "الكالسيوم (98% منه موجود في العظام) بيدي الصلابة والقوة للعظام والأسنان. [Page: 13]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which macronutrient acts as a concentrated source of energy and provides thermal insulation under the skin?", 
+            options: ["Carbohydrates", "Proteins", "Lipids (Fats)", "Water"], 
+            correct: 2, 
+            explanation: "الدهون (Lipids) بتدي طاقة عالية وبتعمل كعازل حراري تحت الجلد (Thermal insulation) لتقليل فقد الحرارة. [Page: 7, 8]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Spinach (Green leafy vegetables) is an excellent source of which mineral necessary for oxygen transport?", 
+            options: ["Zinc", "Calcium", "Iron", "Iodine"], 
+            correct: 2, 
+            explanation: "السبانخ والخضروات مصدر غني بالحديد (Iron) اللي بيدخل في تركيب الهيموجلوبين لنقل الأكسجين. [Page: 15]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which vitamin must be present for the proper absorption of calcium from the digestive tract?", 
+            options: ["Vitamin C", "Vitamin D", "Vitamin A", "Vitamin K"], 
+            correct: 1, 
+            explanation: "فيتامين د (Vitamin D) أساسي عشان الجسم يقدر يمتص الكالسيوم بشكل سليم ويبني العظام. [Page: 22]",
+            difficulty: "medium"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
